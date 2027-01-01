@@ -35,7 +35,8 @@
     document.getElementById('pm-detail').innerHTML = p.detail || '';
     thumbs.innerHTML = '';
     var gallery = p.gallery || [];
-    main.hidden = !gallery.length;
+    modal.classList.toggle('no-gallery', !gallery.length);
+    if (!gallery.length) main.removeAttribute('src');
     if (gallery.length) { main.src = root + gallery[0]; main.alt = p.title; }
     if (gallery.length > 1) {
       gallery.forEach(function (src, i) {

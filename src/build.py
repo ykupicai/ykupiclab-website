@@ -8,7 +8,7 @@ Images / CSS / JS are static files under docs/ (images/, assets/).
 All links are relative, so the site works both at
 https://<user>.github.io/<repo>/ and at https://ykupiclab.com/.
 """
-import json, os, math, html, re, datetime
+import json, os, math, html, re, datetime, hashlib
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,23 +25,31 @@ team = json.load(open(f"{C}/team.json"))
 env = Environment(loader=FileSystemLoader(f"{HERE}/templates"),
                   autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
 
-BUILD_VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
+def asset_version():
+    """Cache-busting hash of our CSS/JS, so a rebuild only touches pages when something changed."""
+    h = hashlib.sha256()
+    for f in ("css/style.css", "js/main.js", "js/projects.js"):
+        h.update(open(f"{DOCS}/assets/{f}", "rb").read())
+    return h.hexdigest()[:10]
+
+BUILD_VER = asset_version()
+YEAR = datetime.date.today().year
 sitemap = []
 
-def write(path, template, **ctx):
+def write(path, template, lastmod=None, **ctx):
     """path: site-relative directory ('' for home, 'about/' ...) or file ('404.html')."""
     out = os.path.join(DOCS, path, "index.html") if (path == "" or path.endswith("/")) else os.path.join(DOCS, path)
     depth = path.count("/")
     root = "../" * depth if depth else "./"
     if path == "404.html":
-        root = "/"  # GitHub Pages serves 404.html at any URL, so relative paths would break
+        root = "./"  # served at any URL: 404.html sets <base> to the site root at runtime
     ctx.setdefault("page_path", path)
-    html_out = env.get_template(template).render(site=site, root=root, ver=BUILD_VER, **ctx)
+    html_out = env.get_template(template).render(site=site, root=root, ver=BUILD_VER, year=YEAR, **ctx)
     html_out = html_out.replace(TOKEN, root)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(html_out)
     if not path.endswith(".html") or path == "":
-        sitemap.append(path)
+        sitemap.append((path, lastmod))
 
 def strip_tags(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h or ""))).strip()
@@ -82,7 +90,7 @@ for i in range(pages):
           items=news[i*per:(i+1)*per], cur=i+1, pages=pages)
 
 for idx, p in enumerate(posts):
-    write(f"news/{p['id']}/", "post.html", title=f"{p['title']}｜{site['name']}",
+    write(f"news/{p['id']}/", "post.html", lastmod=p["date"], title=f"{p['title']}｜{site['name']}",
           description=desc(p["excerpt"] or p["content_html"]) or p["title"], page="news",
           post=p, recent=recent, og_image=p.get("featured_image"))
 
@@ -90,11 +98,10 @@ write("404.html", "404.html", title=f"找不到頁面｜{site['name']}", descrip
 
 # ------------------------------------------------------------------ sitemap / robots
 base = site["site_url"].rstrip("/") + "/"
-today = datetime.date.today().isoformat()
 with open(f"{DOCS}/sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-    for pth in sitemap:
-        f.write(f"  <url><loc>{base}{pth}</loc><lastmod>{today}</lastmod></url>\n")
+    for pth, mod in sitemap:
+        f.write(f"  <url><loc>{base}{pth}</loc>{f"<lastmod>{mod}</lastmod>" if mod else ""}</url>\n")
     f.write("</urlset>\n")
 open(f"{DOCS}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
 open(f"{DOCS}/.nojekyll", "w").write("")

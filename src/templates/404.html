@@ -1,4 +1,16 @@
 {% extends "base.html" %}
+{% block base %}
+{# GitHub Pages serves this file at any URL depth, on a custom domain (/) or on
+   <user>.github.io/<repo>/ — so work out the site root before any link is resolved. #}
+<script>
+    (function () {
+      var repo = /\.github\.io$/.test(location.hostname) ? location.pathname.split('/')[1] : '';
+      document.write('<base href="/' + (repo ? encodeURI(decodeURI(repo)) + '/' : '') + '">');
+    })();
+  </script>
+{% endblock %}
+{# "#main" would resolve against <base> and leave the page #}
+{% block skip %}{% endblock %}
 {% block content %}
 <div class="notfound">
   <h1>找不到這個頁面</h1>

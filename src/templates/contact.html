@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="visually-hidden">聯絡我們 CONTACT US</h1>
-<p class="contact-msg">感謝您瀏覽本公司網站，若有任何建議、諮詢或合作需求，歡迎{% if site.google_form_embed_url %}填寫以下表單{% else %}來電或來信{% endif %}，我們收到留言後將會盡快與您聯絡。</p>
+<p class="contact-msg">感謝您瀏覽本公司網站，若有任何建議、諮詢或合作需求，歡迎{% if site.google_form_embed_url %}填寫以下表單{% else %}來電或來信{% endif %}，我們收到{% if site.google_form_embed_url %}留言{% else %}來信{% endif %}後將會盡快與您聯絡。</p>
 <div class="contact-grid">
   <div class="contact-info">
     <h2 class="tan-heading big">{{ site.name }}</h2>

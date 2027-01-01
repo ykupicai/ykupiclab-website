@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block head %}
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="{{ root }}assets/vendor/leaflet/leaflet.css">
 {% endblock %}
 {% block main_class %}projects-wrap{% endblock %}
 {% block content %}
@@ -23,7 +23,7 @@
           {% else %}
           <a class="project-card" id="project-{{ p.id }}-{{ loop.index }}" href="{{ root }}news/{{ p.id }}/">
           {% endif %}
-            <span class="project-card-img">{% if p.card_image %}<img src="{{ root }}{{ p.card_image }}" alt="" loading="lazy">{% endif %}</span>
+            <span class="project-card-img{% if not p.card_image %} is-empty{% endif %}"><img src="{{ root }}{{ p.card_image or 'assets/brand/favicon.png' }}" alt="" loading="lazy"></span>
             <span class="project-card-title">{{ p.title }}</span>
           {% if p.detail_html or p.gallery %}</button>{% else %}</a>{% endif %}
         </li>
@@ -57,6 +57,6 @@
 <script type="application/json" id="project-markers">{{ projects_json|safe }}</script>
 {% endblock %}
 {% block scripts %}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ root }}assets/vendor/leaflet/leaflet.js"></script>
 <script src="{{ root }}assets/js/projects.js?v={{ ver }}" data-root="{{ root }}" id="projects-js"></script>
 {% endblock %}

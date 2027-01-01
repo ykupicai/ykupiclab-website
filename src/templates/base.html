@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block base %}{% endblock %}
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
   <link rel="canonical" href="{{ site.site_url }}/{{ page_path if page_path != '404.html' else '' }}">
@@ -29,7 +30,7 @@
 </head>
 <body class="page-{{ page }}">
 {% block body %}
-  <a class="skip-link" href="#main">跳至主要內容</a>
+  {% block skip %}<a class="skip-link" href="#main">跳至主要內容</a>{% endblock %}
   <header class="site-header" id="masthead">
     <div class="container header-inner">
       <a class="brand" href="{{ root }}" aria-label="{{ site.name }} 首頁">
@@ -62,7 +63,7 @@
         <li><span>{{ o.city }}</span> <a href="tel:{{ o.phone|replace('-', '') }}">{{ o.phone }}</a></li>
         {% endfor %}
       </ul>
-      <p class="footer-copy">© {{ ver[:4] }} {{ site.name }}　<a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p class="footer-copy">© {{ year }} {{ site.name }}　<a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
   </footer>
 {% endblock %}
