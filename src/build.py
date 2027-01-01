@@ -8,7 +8,7 @@ Images / CSS / JS are static files under docs/ (images/, assets/).
 All links are relative, so the site works both at
 https://<user>.github.io/<repo>/ and at https://ykupiclab.com/.
 """
-import json, os, math, html, re, datetime, hashlib
+import json, os, shutil, math, html, re, datetime, hashlib
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +18,7 @@ C = os.path.join(HERE, "content")
 TOKEN = "__ROOT__"
 
 site = json.load(open(f"{C}/site.json"))
-posts = json.load(open(f"{C}/posts.json"))
+posts = [p for p in json.load(open(f"{C}/posts.json")) if not p.get("draft")]
 projects = json.load(open(f"{C}/projects.json"))
 team = json.load(open(f"{C}/team.json"))
 
@@ -94,6 +94,14 @@ for idx, p in enumerate(posts):
           description=desc(p["excerpt"] or p["content_html"]) or p["title"], page="news",
           post=p, recent=recent, og_image=p.get("featured_image"))
 
+# pages of posts that were deleted, unpublished, or no longer fill a list page
+for d in os.listdir(f"{DOCS}/news"):
+    if d.isdigit() and int(d) not in {p["id"] for p in posts}:
+        shutil.rmtree(f"{DOCS}/news/{d}")
+for d in os.listdir(f"{DOCS}/news/page") if os.path.isdir(f"{DOCS}/news/page") else []:
+    if d.isdigit() and int(d) > pages:
+        shutil.rmtree(f"{DOCS}/news/page/{d}")
+
 write("404.html", "404.html", title=f"找不到頁面｜{site['name']}", description="找不到頁面", page="404")
 
 # ------------------------------------------------------------------ sitemap / robots
@@ -105,4 +113,9 @@ with open(f"{DOCS}/sitemap.xml", "w") as f:
     f.write("</urlset>\n")
 open(f"{DOCS}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
 open(f"{DOCS}/.nojekyll", "w").write("")
+# git blob hash of each content file: the admin page compares these to know its save is online
+def blob_sha(path):
+    b = open(path, "rb").read()
+    return hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
+json.dump({f: blob_sha(f"{C}/{f}.json") for f in ("posts", "projects", "team", "site")}, open(f"{DOCS}/content.json", "w"), indent=1)
 print(f"built {len(sitemap)} pages -> {DOCS}")

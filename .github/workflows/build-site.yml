@@ -1,0 +1,46 @@
+# The admin page (docs/admin/) only commits src/content/*.json and uploaded files.
+# This turns those commits into the HTML under docs/ that GitHub Pages serves.
+name: build-site
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "docs/assets/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: build-site
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install jinja2==3.1.6
+      - name: Build and commit
+        id: build
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            python3 src/build.py
+            git add -A docs
+            if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+            git commit -m "自動建置網站"
+            if git push origin HEAD:main; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            # someone saved meanwhile: rebuild on top of their content
+            git fetch origin main && git reset --hard origin/main
+          done
+          exit 1
+      - name: Publish
+        # pushes made with the workflow token may not start a Pages build by themselves
+        if: steps.build.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
