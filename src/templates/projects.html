@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+{% block main_class %}projects-wrap{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">相關實績 PROJECTS</h1>
+<div class="projects-layout">
+  <div id="project-map" class="project-map" role="region" aria-label="實績地圖"></div>
+  <div class="project-panel">
+    <div class="tabs" role="tablist" aria-label="實績分類">
+      {% for cat in site.project_categories %}
+      <button role="tab" id="tab-{{ loop.index }}" aria-controls="pane-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ cat }}</button>
+      {% endfor %}
+    </div>
+    {% for cat in site.project_categories %}
+    <div class="tab-pane" role="tabpanel" id="pane-{{ loop.index }}" aria-labelledby="tab-{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+      <ul class="project-grid">
+        {% for p in proj_by_cat[cat] %}
+        <li>
+          {% if p.detail_html or p.gallery %}
+          <button class="project-card" id="project-{{ p.id }}-{{ loop.index }}" data-project="{{ p.id }}" aria-haspopup="dialog">
+          {% else %}
+          <a class="project-card" id="project-{{ p.id }}-{{ loop.index }}" href="{{ root }}news/{{ p.id }}/">
+          {% endif %}
+            <span class="project-card-img">{% if p.card_image %}<img src="{{ root }}{{ p.card_image }}" alt="" loading="lazy">{% endif %}</span>
+            <span class="project-card-title">{{ p.title }}</span>
+          {% if p.detail_html or p.gallery %}</button>{% else %}</a>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-dialog">
+    <button class="modal-close" data-close aria-label="關閉">×</button>
+    <div class="pm-grid">
+      <div class="pm-media">
+        <img id="pm-main" src="" alt="">
+        <div class="pm-thumbs" id="pm-thumbs"></div>
+      </div>
+      <div class="pm-text">
+        <h2 id="pm-title" class="pm-title"></h2>
+        <div id="pm-detail" class="pm-detail entry"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% for cat in site.project_categories %}{% for p in proj_by_cat[cat] %}
+<template id="pdata-{{ p.id }}">{{ {"title": p.title, "gallery": p.gallery, "detail": p.detail_html}|tojson }}</template>
+{% endfor %}{% endfor %}
+<script type="application/json" id="project-markers">{{ projects_json|safe }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ root }}assets/js/projects.js?v={{ ver }}" data-root="{{ root }}" id="projects-js"></script>
+{% endblock %}

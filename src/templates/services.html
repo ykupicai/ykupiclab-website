@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="visually-hidden">服務項目 SERVICES</h1>
+<ol class="services">
+  {% for s in site.services %}
+  <li class="service">
+    <div class="service-head reveal-left">
+      <span class="service-num">{{ loop.index }}</span>
+      <h2 class="service-title">{{ s.name }}</h2>
+    </div>
+    <ul class="service-desc reveal-left">
+      {% for it in s['items'] %}<li>{{ it }}</li>{% endfor %}
+    </ul>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}

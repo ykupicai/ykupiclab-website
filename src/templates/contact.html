@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="visually-hidden">聯絡我們 CONTACT US</h1>
+<p class="contact-msg">感謝您瀏覽本公司網站，若有任何建議、諮詢或合作需求，歡迎{% if site.google_form_embed_url %}填寫以下表單{% else %}來電或來信{% endif %}，我們收到留言後將會盡快與您聯絡。</p>
+<div class="contact-grid">
+  <div class="contact-info">
+    <h2 class="tan-heading big">{{ site.name }}</h2>
+    {% for o in site.offices %}
+    <div class="office" id="office-{{ o.key }}">
+      <h3>{{ o.label }}</h3>
+      <p><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query={{ o.address|replace(' ', '')|urlencode }}" target="_blank" rel="noopener">{{ o.address }}</a></p>
+      <p>電話：<a href="tel:{{ o.phone|replace('-', '') }}">{{ o.phone }}</a>{% if o.fax %}<br>傳真：{{ o.fax }}{% endif %}</p>
+    </div>
+    {% endfor %}
+    <div class="office"><p>Email：<a href="mailto:{{ site.email }}">{{ site.email }}</a></p></div>
+    <hr>
+    <p class="join-msg">若你樂於在工作中挑戰、磨練自己，歡迎加入我們</p>
+    <a class="btn btn-block" id="join-us" href="{{ site.recruit_url }}" target="_blank" rel="noopener">加入我們</a>
+  </div>
+  <div class="contact-form">
+    {% if site.google_form_embed_url %}
+    <iframe id="contact-form-frame" src="{{ site.google_form_embed_url }}" title="聯絡表單" loading="lazy">載入中…</iframe>
+    {% else %}
+    <div class="contact-cta">
+      <h3>與我們聯繫</h3>
+      <p>請直接來信，我們將由專人盡快回覆您。</p>
+      <a class="btn" id="mail-us" href="mailto:{{ site.email }}?subject={{ '網站諮詢'|urlencode }}">寄信給我們</a>
+    </div>
+    {% endif %}
+    <div class="map-embed">
+      <iframe title="新竹總公司地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q={{ site.offices[0].address|replace(' ', '')|urlencode }}&amp;z=16&amp;output=embed"></iframe>
+    </div>
+  </div>
+</div>
+{% endblock %}

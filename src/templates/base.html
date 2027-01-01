@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ site.site_url }}/{{ page_path if page_path != '404.html' else '' }}">
+  <meta property="og:type" content="{{ 'article' if post is defined else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ site.site_url }}/{{ page_path }}">
+  <meta property="og:image" content="{{ site.site_url }}/{{ og_image if og_image else 'assets/brand/og.png' }}">
+  <meta property="og:locale" content="zh_TW">
+  <meta name="theme-color" content="#1e2184">
+  <link rel="icon" type="image/png" href="{{ root }}assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="{{ root }}assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="{{ root }}assets/css/style.css?v={{ ver }}">
+  {% block head %}{% endblock %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"{{ site.name }}","alternateName":"{{ site.name_en }}","url":"{{ site.site_url }}/","logo":"{{ site.site_url }}/assets/brand/logo.svg","email":"{{ site.email }}",
+   "address":[{% for o in site.offices %}{"@type":"PostalAddress","streetAddress":"{{ o.address }}","addressCountry":"TW"}{{ "," if not loop.last }}{% endfor %}],
+   "contactPoint":[{% for o in site.offices %}{"@type":"ContactPoint","telephone":"+886-{{ o.phone[1:] }}","contactType":"customer service","areaServed":"TW","name":"{{ o.label }}"}{{ "," if not loop.last }}{% endfor %}]}
+  </script>
+</head>
+<body class="page-{{ page }}">
+{% block body %}
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header" id="masthead">
+    <div class="container header-inner">
+      <a class="brand" href="{{ root }}" aria-label="{{ site.name }} 首頁">
+        <img src="{{ root }}assets/brand/logo.svg" alt="{{ site.name }}" width="170" height="37">
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-controls="site-navigation" aria-expanded="false">
+        選單<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <nav class="main-nav" id="site-navigation" aria-label="主選單">
+        <ul>
+          {% for n in site.nav %}
+          <li><a id="nav-{{ n.key }}" href="{{ root }}{{ n.href }}"{% if page == n.key %} aria-current="page" class="active"{% endif %}>{{ n.zh }} <span class="en">{{ n.en }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="site-content">
+    <main id="main" class="{% block main_class %}container content-area{% endblock %}">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong class="footer-name">{{ site.name }}</strong>
+      <ul class="footer-phones">
+        {% for o in site.offices %}
+        <li><span>{{ o.city }}</span> <a href="tel:{{ o.phone|replace('-', '') }}">{{ o.phone }}</a></li>
+        {% endfor %}
+      </ul>
+      <p class="footer-copy">© {{ ver[:4] }} {{ site.name }}　<a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+  </footer>
+{% endblock %}
+  <script src="{{ root }}assets/js/main.js?v={{ ver }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>衍古開發顧問有限公司</title>
+  <meta name="description" content="衍古開發顧問有限公司（衍古都市計畫技師事務所）— 專業與智慧的信賴夥伴。提供都市更新、都市計畫、非都市土地開發、再生能源、土地開發與綜合規劃等專業顧問服務，據點遍及新竹、臺北、臺南。">
+  <link rel="canonical" href="https://ykupiclab.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="衍古開發顧問有限公司">
+  <meta property="og:title" content="衍古開發顧問有限公司">
+  <meta property="og:description" content="衍古開發顧問有限公司（衍古都市計畫技師事務所）— 專業與智慧的信賴夥伴。提供都市更新、都市計畫、非都市土地開發、再生能源、土地開發與綜合規劃等專業顧問服務，據點遍及新竹、臺北、臺南。">
+  <meta property="og:url" content="https://ykupiclab.com/">
+  <meta property="og:image" content="https://ykupiclab.com/assets/brand/og.png">
+  <meta property="og:locale" content="zh_TW">
+  <meta name="theme-color" content="#1e2184">
+  <link rel="icon" type="image/png" href="./assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="./assets/css/style.css?v=202701011406">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"衍古開發顧問有限公司","alternateName":"Y.KU Planning Intl. Co.","url":"https://ykupiclab.com/","logo":"https://ykupiclab.com/assets/brand/logo.svg","email":"ykupic@gmail.com",
+   "address":[{"@type":"PostalAddress","streetAddress":"新竹縣竹北市文興路 263 號 4 樓","addressCountry":"TW"},{"@type":"PostalAddress","streetAddress":"臺南市中西區成功路 457 號 13 樓之 7","addressCountry":"TW"},{"@type":"PostalAddress","streetAddress":"臺北市中山區建國北路二段 115 號 5 樓","addressCountry":"TW"}],
+   "contactPoint":[{"@type":"ContactPoint","telephone":"+886-3-6577515","contactType":"customer service","areaServed":"TW","name":"新竹總公司"},{"@type":"ContactPoint","telephone":"+886-6-2201025","contactType":"customer service","areaServed":"TW","name":"臺南辦公室"},{"@type":"ContactPoint","telephone":"+886-2-25000326","contactType":"customer service","areaServed":"TW","name":"臺北辦公室"}]}
+  </script>
+</head>
+<body class="page-home">
+<main class="splash" id="main">
+  <h1 class="visually-hidden">衍古開發顧問有限公司</h1>
+  <div class="splash-inner">
+    <div id="splash-anim" class="splash-anim" aria-hidden="true"></div>
+    <noscript><img class="splash-logo" src="./assets/brand/logo.svg" alt="衍古開發顧問有限公司"></noscript>
+    <nav class="splash-nav" aria-label="主選單">
+      <ul>
+        <li><a id="home-nav-about" href="./about/">關於衍古 ABOUT</a></li>
+        <li><a id="home-nav-news" href="./news/">最新消息 NEWS</a></li>
+        <li><a id="home-nav-services" href="./services/">服務項目 SERVICES</a></li>
+        <li><a id="home-nav-projects" href="./projects/">相關實績 PROJECTS</a></li>
+        <li><a id="home-nav-contact" href="./contact/">聯絡我們 CONTACT US</a></li>
+      </ul>
+    </nav>
+  </div>
+  <img class="splash-bg" src="./assets/brand/bg_bottom_trans.png" alt="" aria-hidden="true">
+</main>
+  <script src="./assets/js/main.js?v=202701011406" defer></script>
+<script src="./assets/js/lottie.min.js"></script>
+<script>
+  (function () {
+    var el = document.getElementById('splash-anim');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function fallback() { el.innerHTML = '<img class="splash-logo" src="./assets/brand/logo.svg" alt="">'; document.body.classList.add('anim-done'); }
+    if (!window.bodymovin || reduce) { fallback(); return; }
+    var a = bodymovin.loadAnimation({ container: el, renderer: 'svg', loop: false, autoplay: true, path: './assets/brand/anim_home.json' });
+    a.setSpeed(1.6);
+    a.addEventListener('data_failed', fallback);
+    a.addEventListener('complete', function () { document.body.classList.add('anim-done'); });
+    setTimeout(function () { document.body.classList.add('anim-done'); }, 4500);
+  })();
+</script>
+</body>
+</html>

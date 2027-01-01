@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main_class %}container content-area with-sidebar{% endblock %}
+{% block content %}
+<article class="post">
+  <nav class="breadcrumb" aria-label="導覽路徑"><a href="{{ root }}">首頁</a> › <a href="{{ root }}news/">最新消息</a></nav>
+  <h1 class="post-title">{{ post.title }}</h1>
+  <p class="post-meta">發佈日期：<time datetime="{{ post.date }}">{{ post.date }}</time>{% if post.categories %}　<span class="post-cats">{{ post.categories|reject('in', ['未分類'])|join('・') }}</span>{% endif %}</p>
+  <hr>
+  <div class="entry">{{ post.content_html|safe if post.content_html else '<p>（本則無內文）</p>'|safe }}</div>
+  <p class="post-back"><a href="{{ root }}news/">‹ 返回最新消息</a></p>
+</article>
+<aside class="sidebar" aria-label="最新消息">
+  <h2>最新消息</h2>
+  {% for r in recent %}
+  <a class="side-post{% if r.id == post.id %} current{% endif %}" href="{{ root }}news/{{ r.id }}/">
+    <span class="side-date">{{ r.date }}</span>
+    <span class="side-title">{{ r.title }}</span>
+  </a>
+  {% endfor %}
+</aside>
+{% endblock %}
