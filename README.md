@@ -9,7 +9,7 @@
 - `docs/`：GitHub Pages 發布目錄（含靜態網頁、`assets/`、`images/`、`sitemap.xml`、`robots.txt`）
 
 ## 更新網站內容
-1. 編輯 `src/content/*.json`（例如在 `site.json` 填入 `google_form_embed_url` 或更新聯絡資訊／文章）。
+1. 編輯 `src/content/*.json`（例如在 `site.json` 更新聯絡資訊；`contact_form` 為聯絡表單對應的 Google 表單網址與欄位代碼）。
 2. 執行建置：
    ```bash
    python3 src/build.py

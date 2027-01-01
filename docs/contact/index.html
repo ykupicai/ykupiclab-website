@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=5771d7daff">
+  <link rel="stylesheet" href="../assets/css/style.css?v=18e7ab768e">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"衍古開發顧問有限公司","alternateName":"Y.KU Planning Intl. Co.","url":"https://ykupiclab.com/","logo":"https://ykupiclab.com/assets/brand/logo.svg","email":"ykupic@gmail.com",
    "address":[{"@type":"PostalAddress","streetAddress":"新竹縣竹北市文興路 263 號 4 樓","addressCountry":"TW"},{"@type":"PostalAddress","streetAddress":"臺南市中西區成功路 457 號 13 樓之 7","addressCountry":"TW"},{"@type":"PostalAddress","streetAddress":"臺北市中山區建國北路二段 115 號 5 樓","addressCountry":"TW"}],
@@ -75,7 +75,37 @@
     <a class="btn btn-block" id="join-us" href="https://www.1111.com.tw/job-bank/job-index.asp?si=1&amp;ss=s&amp;ks=%e8%a1%8d%e5%8f%a4%e9%96%8b%e7%99%bc&amp;page=1" target="_blank" rel="noopener">加入我們</a>
   </div>
   <div class="contact-form">
-    <iframe id="contact-form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSers8qzV1VMUvZvLR9vE3Qwz207WPe7J2q9gvwXfFXwJftuAA/viewform?embedded=true" title="聯絡表單" loading="lazy">載入中…</iframe>
+    <form id="contact-form" class="cform" action="https://docs.google.com/forms/d/e/1FAIpQLSers8qzV1VMUvZvLR9vE3Qwz207WPe7J2q9gvwXfFXwJftuAA/formResponse" method="post" target="_blank">
+      <h2 class="cform-title">線上留言</h2>
+      <p class="cform-note"><span class="req">*</span> 為必填</p>
+      <div class="cform-row">
+        <div class="field">
+          <label for="cf-name">您的姓名 <span class="req" aria-hidden="true">*</span></label>
+          <input id="cf-name" name="entry.254187527" type="text" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="cf-email">您的電子郵件 <span class="req" aria-hidden="true">*</span></label>
+          <input id="cf-email" name="entry.1011734315" type="email" autocomplete="email" maxlength="200" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cf-subject">主題</label>
+        <input id="cf-subject" name="entry.942616180" type="text" maxlength="200">
+      </div>
+      <div class="field">
+        <label for="cf-message">信件內容 <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="cf-message" name="entry.851014898" rows="7" maxlength="5000" required></textarea>
+      </div>
+      <div class="cform-hp" aria-hidden="true"><label>請勿填寫 <input id="cf-website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <p class="cform-error" id="cf-error" role="alert" hidden>送出失敗，請檢查網路後再試一次，或改用<a href="https://docs.google.com/forms/d/e/1FAIpQLSers8qzV1VMUvZvLR9vE3Qwz207WPe7J2q9gvwXfFXwJftuAA/viewform" target="_blank" rel="noopener">備用表單</a>，也可來信 <a href="mailto:ykupic@gmail.com">ykupic@gmail.com</a>。</p>
+      <button class="btn cform-submit" id="cf-submit" type="submit">送出留言</button>
+    </form>
+    <div class="cform cform-done" id="contact-done" role="status" tabindex="-1" hidden>
+      <span class="cform-check" aria-hidden="true">✓</span>
+      <h2 class="cform-title">感謝您的留言</h2>
+      <p>我們將盡快與您聯絡。</p>
+      <button class="btn btn-ghost" id="cf-again" type="button">再寫一則留言</button>
+    </div>
     <div class="map-embed">
       <iframe title="新竹總公司地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://maps.google.com/maps?q=%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%AB%B9%E5%8C%97%E5%B8%82%E6%96%87%E8%88%88%E8%B7%AF263%E8%99%9F4%E6%A8%93&amp;z=16&amp;output=embed"></iframe>
@@ -96,6 +126,6 @@
       <p class="footer-copy">© 2027 衍古開發顧問有限公司　<a href="mailto:ykupic@gmail.com">ykupic@gmail.com</a></p>
     </div>
   </footer>
-  <script src="../assets/js/main.js?v=5771d7daff" defer></script>
+  <script src="../assets/js/main.js?v=18e7ab768e" defer></script>
 </body>
 </html>

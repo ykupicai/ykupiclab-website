@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="visually-hidden">聯絡我們 CONTACT US</h1>
-<p class="contact-msg">感謝您瀏覽本公司網站，若有任何建議、諮詢或合作需求，歡迎{% if site.google_form_embed_url %}填寫以下表單{% else %}來電或來信{% endif %}，我們收到{% if site.google_form_embed_url %}留言{% else %}來信{% endif %}後將會盡快與您聯絡。</p>
+<p class="contact-msg">感謝您瀏覽本公司網站，若有任何建議、諮詢或合作需求，歡迎{% if site.contact_form %}填寫以下表單{% else %}來電或來信{% endif %}，我們收到{% if site.contact_form %}留言{% else %}來信{% endif %}後將會盡快與您聯絡。</p>
 <div class="contact-grid">
   <div class="contact-info">
     <h2 class="tan-heading big">{{ site.name }}</h2>
@@ -18,8 +18,41 @@
     <a class="btn btn-block" id="join-us" href="{{ site.recruit_url }}" target="_blank" rel="noopener">加入我們</a>
   </div>
   <div class="contact-form">
-    {% if site.google_form_embed_url %}
-    <iframe id="contact-form-frame" src="{{ site.google_form_embed_url }}" title="聯絡表單" loading="lazy">載入中…</iframe>
+    {% if site.contact_form %}
+    {# Our own markup, submitted to the Google Form behind it (answers land in its spreadsheet).
+       Field names are that form's entry ids; they change if a question is deleted and re-added. #}
+    {% set cf = site.contact_form %}
+    <form id="contact-form" class="cform" action="{{ cf.action }}" method="post" target="_blank">
+      <h2 class="cform-title">線上留言</h2>
+      <p class="cform-note"><span class="req">*</span> 為必填</p>
+      <div class="cform-row">
+        <div class="field">
+          <label for="cf-name">您的姓名 <span class="req" aria-hidden="true">*</span></label>
+          <input id="cf-name" name="{{ cf.name }}" type="text" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="cf-email">您的電子郵件 <span class="req" aria-hidden="true">*</span></label>
+          <input id="cf-email" name="{{ cf.email }}" type="email" autocomplete="email" maxlength="200" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cf-subject">主題</label>
+        <input id="cf-subject" name="{{ cf.subject }}" type="text" maxlength="200">
+      </div>
+      <div class="field">
+        <label for="cf-message">信件內容 <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="cf-message" name="{{ cf.message }}" rows="7" maxlength="5000" required></textarea>
+      </div>
+      <div class="cform-hp" aria-hidden="true"><label>請勿填寫 <input id="cf-website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <p class="cform-error" id="cf-error" role="alert" hidden>送出失敗，請檢查網路後再試一次，或改用<a href="{{ cf.view_url }}" target="_blank" rel="noopener">備用表單</a>，也可來信 <a href="mailto:{{ site.email }}">{{ site.email }}</a>。</p>
+      <button class="btn cform-submit" id="cf-submit" type="submit">送出留言</button>
+    </form>
+    <div class="cform cform-done" id="contact-done" role="status" tabindex="-1" hidden>
+      <span class="cform-check" aria-hidden="true">✓</span>
+      <h2 class="cform-title">感謝您的留言</h2>
+      <p>我們將盡快與您聯絡。</p>
+      <button class="btn btn-ghost" id="cf-again" type="button">再寫一則留言</button>
+    </div>
     {% else %}
     <div class="contact-cta">
       <h3>與我們聯繫</h3>

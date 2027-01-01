@@ -6,7 +6,14 @@
   "description": "衍古開發顧問有限公司（衍古都市計畫技師事務所）— 專業與智慧的信賴夥伴。提供都市更新、都市計畫、非都市土地開發、再生能源、土地開發與綜合規劃等專業顧問服務，據點遍及新竹、臺北、臺南。",
   "email": "ykupic@gmail.com",
   "recruit_url": "https://www.1111.com.tw/job-bank/job-index.asp?si=1&ss=s&ks=%e8%a1%8d%e5%8f%a4%e9%96%8b%e7%99%bc&page=1",
-  "google_form_embed_url": "https://docs.google.com/forms/d/e/1FAIpQLSers8qzV1VMUvZvLR9vE3Qwz207WPe7J2q9gvwXfFXwJftuAA/viewform?embedded=true",
+  "contact_form": {
+    "action": "https://docs.google.com/forms/d/e/1FAIpQLSers8qzV1VMUvZvLR9vE3Qwz207WPe7J2q9gvwXfFXwJftuAA/formResponse",
+    "view_url": "https://docs.google.com/forms/d/e/1FAIpQLSers8qzV1VMUvZvLR9vE3Qwz207WPe7J2q9gvwXfFXwJftuAA/viewform",
+    "name": "entry.254187527",
+    "email": "entry.1011734315",
+    "subject": "entry.942616180",
+    "message": "entry.851014898"
+  },
   "offices": [
     {"key": "hsinchu", "city": "新竹", "label": "新竹總公司", "address": "新竹縣竹北市文興路 263 號 4 樓", "phone": "03-6577515", "fax": "03-6577516"},
     {"key": "tainan", "city": "臺南", "label": "臺南辦公室", "address": "臺南市中西區成功路 457 號 13 樓之 7", "phone": "06-2201025"},

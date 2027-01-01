@@ -36,6 +36,45 @@
   });
   window.YK = { openDialog: openDialog, closeDialog: closeDialog };
 
+  // ---- contact form: posts to a Google Form in the background
+  var form = document.getElementById('contact-form');
+  if (form && window.fetch) {
+    var done = document.getElementById('contact-done');
+    var err = document.getElementById('cf-error');
+    var submit = document.getElementById('cf-submit');
+    var label = submit.textContent;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      // whitespace-only answers pass "required" here but Google would silently reject them
+      var blank = null;
+      form.querySelectorAll('[required]').forEach(function (f) {
+        f.value = f.value.trim();
+        if (!f.value && !blank) blank = f;
+      });
+      if (blank) { blank.reportValidity(); return; }
+      err.hidden = true;
+      submit.disabled = true;
+      submit.textContent = '送出中…';
+      var bot = document.getElementById('cf-website').value;
+      // no-cors: the reply is unreadable, so only network failures can be detected
+      var sent = bot ? Promise.resolve() : fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) });
+      sent.then(function () {
+        form.reset();
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      }, function () { err.hidden = false; }).then(function () {
+        submit.disabled = false;
+        submit.textContent = label;
+      });
+    });
+    document.getElementById('cf-again').addEventListener('click', function () {
+      done.hidden = true;
+      form.hidden = false;
+      document.getElementById('cf-name').focus();
+    });
+  }
+
   // ---- team panel (about page)
   var dataEl = document.getElementById('team-data');
   var panel = document.getElementById('member-panel');
