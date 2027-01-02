@@ -75,6 +75,32 @@
     });
   }
 
+  // ---- office addresses switch the embedded map (without JS they open Google Maps)
+  var mapBox = document.getElementById('office-map');
+  if (mapBox) {
+    var frame = mapBox.querySelector('iframe');
+    var addrs = document.querySelectorAll('[data-map]');
+    addrs.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        if (!a.hasAttribute('aria-current')) {
+          addrs.forEach(function (x) { x.removeAttribute('aria-current'); });
+          a.setAttribute('aria-current', 'true');
+          document.getElementById('map-label').textContent = a.dataset.map;
+          document.getElementById('map-open').href = a.href;
+          // a fresh iframe, so that switching does not fill the Back button's history
+          var next = frame.cloneNode(false);
+          next.title = a.dataset.map + '地圖';
+          next.src = 'https://maps.google.com/maps?q=' + a.dataset.query + '&z=16&output=embed';
+          frame.replaceWith(next);
+          frame = next;
+        }
+        mapBox.scrollIntoView({ block: 'nearest' });
+      });
+    });
+  }
+
   // ---- team panel (about page)
   var dataEl = document.getElementById('team-data');
   var panel = document.getElementById('member-panel');

@@ -8,7 +8,7 @@
     {% for o in site.offices %}
     <div class="office" id="office-{{ o.key }}">
       <h3>{{ o.label }}</h3>
-      <p><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query={{ o.address|replace(' ', '')|urlencode }}" target="_blank" rel="noopener">{{ o.address }}</a></p>
+      <p><a class="addr" data-map="{{ o.label }}" data-query="{{ o.address|replace(' ', '')|urlencode }}"{% if loop.first %} aria-current="true"{% endif %} href="https://www.google.com/maps/search/?api=1&amp;query={{ o.address|replace(' ', '')|urlencode }}" target="_blank" rel="noopener">{{ o.address }}</a></p>
       <p>電話：<a href="tel:{{ o.phone|replace('-', '') }}">{{ o.phone }}</a>{% if o.fax %}<br>傳真：{{ o.fax }}{% endif %}</p>
     </div>
     {% endfor %}
@@ -60,8 +60,9 @@
       <a class="btn" id="mail-us" href="mailto:{{ site.email }}?subject={{ '網站諮詢'|urlencode }}">寄信給我們</a>
     </div>
     {% endif %}
-    <div class="map-embed">
-      <iframe title="新竹總公司地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    <div class="map-embed" id="office-map">
+      <p class="map-head"><strong id="map-label" aria-live="polite">{{ site.offices[0].label }}</strong><a id="map-open" href="https://www.google.com/maps/search/?api=1&amp;query={{ site.offices[0].address|replace(' ', '')|urlencode }}" target="_blank" rel="noopener">在 Google 地圖開啟</a></p>
+      <iframe title="{{ site.offices[0].label }}地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://maps.google.com/maps?q={{ site.offices[0].address|replace(' ', '')|urlencode }}&amp;z=16&amp;output=embed"></iframe>
     </div>
   </div>
